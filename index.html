@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demilune, a converter on the edge of your screen</title>
 <meta name="description" content="Demilune is a Windows file converter that lives in a small notch on the right edge of your screen.">
+<script>document.documentElement.className+=' js'</script>
 <style>
 /* One dark world by choice. Layout: a desk scaled from a 1440 x 900 drawing; the right edge of the window is the screen edge. */
 :root{
@@ -169,6 +170,7 @@ li.on .step{color:var(--ink)}
 .faq div{display:grid;grid-template-columns:calc(310 * var(--u)) 1fr;gap:calc(40 * var(--u));padding:calc(24 * var(--u)) 0;border-top:1px solid #24262B}
 .faq dt{font-size:calc(20 * var(--u));line-height:1.35;font-weight:600;letter-spacing:-0.01em}
 .faq dd{margin:0;font-size:calc(18 * var(--u));line-height:1.5;color:var(--ink-2)}
+.faq dd a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}.faq dd a:hover{text-decoration-color:var(--ink)}
 .foot{display:flex;align-items:center;justify-content:space-between;width:calc(800 * var(--u));margin-top:calc(150 * var(--u));padding-top:calc(24 * var(--u));border-top:1px solid #24262B;font-size:calc(14 * var(--u));color:var(--ink-2)}
 .foot span:first-child{display:flex;align-items:center;gap:calc(10 * var(--u));color:var(--ink);font-size:calc(16 * var(--u));font-weight:600;letter-spacing:-0.01em}
 .foot svg{width:calc(18 * var(--u));height:calc(18 * var(--u))}
@@ -181,6 +183,14 @@ li.on .step{color:var(--ink)}
 .pv-get .pf-line span:last-child{color:var(--ink)}
 .pv-get .pf-foot{margin-top:auto}
 .get-note{margin:calc(10 * var(--u)) 0 0;min-height:calc(34 * var(--u));font-size:calc(12 * var(--u));line-height:1.4;color:var(--ink-2)}
+
+/* small screens drawn from the desk (tablets held sideways, small laptops): text keeps a readable size while the layout scales */
+body:not(.m) :is(.cta p,.status,.more,.how-note,.idle-note,.keep-hint,.foot){font-size:max(calc(14 * var(--u)),12.5px)}
+body:not(.m) :is(.lede,.steps p,.idle-p,.keep-p,.fmt-p,.buy-p){font-size:max(calc(22 * var(--u)),16.5px)}
+body:not(.m) :is(.facts li,.figs,.fmt-kind){font-size:max(calc(16 * var(--u)),13.5px)}
+body:not(.m) .faq dd{font-size:max(calc(18 * var(--u)),14px)}
+body:not(.m) .faq dt{font-size:max(calc(20 * var(--u)),15px)}
+body:not(.m) :is(.dropzone span,.pf-head span,.pf-label,.pf-line span:first-child,.pf-row,.get-note){font-size:max(calc(12 * var(--u)),11px)}
 
 /* phones: the same page drawn on a 390-wide sheet; photos are tapped, not dragged */
 @media (max-width:719px){:root{--u:calc(100vw / 390)}}
@@ -233,6 +243,50 @@ body.m .faq dt{margin-bottom:calc(6 * var(--u));font-size:calc(17 * var(--u))}
 body.m .faq dd{font-size:calc(15 * var(--u))}
 body.m .foot{display:block;width:auto;margin-top:calc(64 * var(--u));font-size:calc(13 * var(--u))}
 body.m .foot span:first-child{margin-bottom:calc(8 * var(--u))}
+/* without JavaScript: nothing moves and nothing is pinned. The page becomes one plain column with the same words, type and colours,
+   and leaves out what only makes sense when it works (the photos, the panel, the clock, the reel). */
+html:not(.js){--pad:clamp(20px,4.45vw,64px)}
+html:not(.js) :is(#desk,#warp,#panel,.hfile,.status,.how-note,.sun,.win,.icard,.kcard,.clock,.keep-hint,.fmt-kind,.stems){display:none}
+html:not(.js) :where(.stage,.how,.how-pin,.idle,.idle-pin,.fmt,.fmt-pin,.keep,.buy){position:relative;height:auto;min-height:0;overflow:visible;padding:clamp(88px,11vw,160px) var(--pad) 0}
+html:not(.js) :is(.how-pin,.idle-pin,.fmt-pin){position:static;padding:0}
+html:not(.js) .stage{padding-top:clamp(130px,15vw,220px)}
+html:not(.js) .buy{padding-bottom:clamp(44px,5vw,72px)}
+html:not(.js) :where(h1,.band,.steps,.steps p,.idle h2,.keep h2,.idle-p,.keep-p,.idle-note,.meter,.fmt-p,.fname,.reel,.reel li,.facts,.more,.brand){position:static;transform:none;width:auto;height:auto;margin:0}
+html:not(.js) .brand{position:absolute;left:var(--pad);top:24px;gap:10px;font-size:16px}
+html:not(.js) .brand svg,html:not(.js) .foot svg{width:18px;height:18px}
+html:not(.js) h1{font-size:clamp(40px,6.95vw,100px);white-space:normal;text-align:left}
+html:not(.js) .band{display:flex;flex-wrap:wrap;gap:24px 72px;margin-top:clamp(28px,3vw,44px)}
+html:not(.js) :is(.lede,.steps p,.idle-p,.keep-p,.fmt-p,.buy-p){width:auto;max-width:25em;font-size:clamp(17px,1.53vw,22px)}
+html:not(.js) .cta{gap:14px;padding:0}
+html:not(.js) .cta a{height:52px;padding:0 26px;border-radius:14px;font-size:17px}
+html:not(.js) :is(.cta p,.idle-note,.more){font-size:14px}
+html:not(.js) .more{display:inline-flex;gap:8px;margin-top:40px}
+html:not(.js) .more svg{width:14px;height:14px}
+html:not(.js) .steps li{margin-bottom:clamp(36px,4vw,56px)}
+html:not(.js) .step{color:var(--ink);cursor:default;font-size:clamp(48px,8.05vw,116px)}
+html:not(.js) .steps p{opacity:1;visibility:visible;margin-top:12px}
+html:not(.js) :is(.idle h2,.keep h2,.buy h2){font-size:clamp(48px,8.05vw,116px);white-space:normal}
+html:not(.js) :is(.idle-p,.keep-p){margin-top:20px}
+html:not(.js) .idle-note{margin-top:14px;max-width:30em}
+html:not(.js) .meter{margin-top:36px;text-align:left}
+html:not(.js) .figs{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:16px}html:not(.js) .figs li{white-space:nowrap}
+html:not(.js) .figs b{font-size:clamp(28px,2.8vw,40px)}
+html:not(.js) #fmt-h{position:static;width:auto;height:auto;clip-path:none;overflow:visible;margin:0;font-size:clamp(48px,8.05vw,116px);line-height:1.04;font-weight:600;letter-spacing:-0.035em}
+html:not(.js) .fname{-webkit-mask-image:none;mask-image:none;margin-top:28px;font-size:clamp(30px,4.2vw,60px);line-height:1.15;white-space:normal}
+html:not(.js) .reel{display:flex;flex-wrap:wrap;gap:0 .35em}
+html:not(.js) .reel button{color:var(--ink);cursor:default;pointer-events:none}
+html:not(.js) .fmt-p{margin-top:24px}
+html:not(.js) .facts{display:flex;flex-wrap:wrap;gap:24px 56px;margin-top:40px}
+html:not(.js) .facts li{width:min(280px,100%);font-size:16px}
+html:not(.js) .facts b{margin-bottom:6px;font-size:22px}
+html:not(.js) .buy-p{margin-top:24px}
+html:not(.js) .faq{width:auto;max-width:800px;margin-top:clamp(64px,10vw,150px)}
+html:not(.js) .faq div{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(16px,3vw,40px);padding:24px 0}
+html:not(.js) .faq dt{font-size:clamp(17px,1.4vw,20px)}
+html:not(.js) .faq dd{font-size:clamp(15px,1.25vw,18px)}
+html:not(.js) .foot{width:auto;max-width:800px;margin-top:clamp(64px,10vw,150px);padding-top:24px;font-size:14px}
+html:not(.js) .foot span:first-child{gap:10px;font-size:16px}
+@media (max-width:719px){html:not(.js) h1 span.mo{display:block}html:not(.js) h1 span.de{display:none}html:not(.js) .faq div{display:block}html:not(.js) .faq dt{margin-bottom:6px}html:not(.js) .foot{display:block}html:not(.js) .foot span:first-child{margin-bottom:8px}}
 @media (prefers-reduced-motion: reduce){.step,.steps p,.pv,.go,.saved,.notch,.light{transition:none}}
 </style>
 <style>.preview-tag{position:absolute;left:50%;top:28px;transform:translateX(-50%);z-index:200;font:500 12px/1 var(--font);letter-spacing:.02em;color:var(--ink-2);background:rgba(16,17,20,.86);border:1px solid var(--line);border-radius:999px;padding:8px 12px;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.preview-tag b{color:var(--ink);font-weight:600}@media (max-width:719px){.preview-tag{left:auto;right:calc(52 * var(--u));top:calc(18 * var(--u));transform:none}}</style>
@@ -256,8 +310,8 @@ body.m .foot span:first-child{margin-bottom:calc(8 * var(--u))}
   <div class="band">
     <p class="lede">Drop images and videos on it. They are converted on your PC and never uploaded.</p>
     <div class="cta">
-      <a href="#stage" id="download">Download for Windows</a>
-      <p>Free for 14 days, then €19 once. Windows 10 and 11.</p>
+      <a href="install.html" id="download">Download for Windows</a>
+      <p>Free for 14 days, then €19 once. Windows&nbsp;10 and&nbsp;11.</p>
     </div>
     <p class="status" id="status" role="status" aria-live="polite">Drag a photo to the edge to try it, or click one.</p>
   </div>
@@ -328,7 +382,7 @@ body.m .foot span:first-child{margin-bottom:calc(8 * var(--u))}
     <div><dt>What happens after the 14 days?</dt><dd>Demilune asks for a licence key. Nothing is deleted and your settings stay as they are.</dd></div>
     <div><dt>Does it need the internet?</dt><dd>No. Converting happens on your PC, so it works with the Wi-Fi off.</dd></div>
     <div><dt>Can I drop a whole folder?</dt><dd>Yes. Everything inside is converted, subfolders included.</dd></div>
-    <div><dt>Why does Windows warn me when I install it?</dt><dd>Demilune is new and its installer is not signed yet, so Windows asks before it runs. Choose More info, then Run anyway.</dd></div>
+    <div><dt>Why does Windows warn me when I install it?</dt><dd>Demilune is new and its installer is not signed yet, so Windows asks before it runs. Choose More info, then Run anyway. <a href="install.html">See each step</a>.</dd></div>
   </dl>
   <footer class="foot"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="7" height="8" rx="1.5" fill="currentColor"/><rect x="10.5" y="2" width="3" height="20" rx="1.5" fill="currentColor"/><circle cx="19.5" cy="12" r="4" fill="currentColor"/></svg>Demilune</span><span>Made by Paul, an independent developer in France.</span></footer>
 </section>
@@ -393,8 +447,9 @@ function say(html,live){statusEl.innerHTML=html;statusEl.classList.toggle('live'
 
 function measure(){
   G.W=document.documentElement.clientWidth||window.innerWidth; G.H=window.innerHeight||stage.clientHeight;
-  G.mob=G.W<720; G.dw=G.mob?390:1440; document.body.classList.toggle('m',G.mob);
-  G.u=G.mob?G.W/390:Math.min(G.W/1440,G.H/900); if(!(G.u>0)) G.u=G.W/G.dw;
+  G.mob=G.W<720||(G.W<1200&&G.H>G.W*1.1); G.dw=G.mob?390:1440; document.body.classList.toggle('m',G.mob);
+  // phones draw on a 390-wide sheet; a tablet held upright uses the same sheet, scaled up by at most 1.35 so the type stays at reading size
+  G.u=G.mob?(G.W<480?G.W/390:Math.min(G.W/390,G.H/740,1.35)):Math.min(G.W/1440,G.H/900); if(!(G.u>0)) G.u=G.W/G.dw;
   document.documentElement.style.setProperty('--u',G.u+'px'); document.documentElement.style.setProperty('--bu',G.u+'px');
   G.notchBase=140*G.u+NH/2;
   dpr=Math.min(2,window.devicePixelRatio||1);
@@ -605,9 +660,14 @@ window.addEventListener('pointerup',onUp);
 window.addEventListener('pointercancel',onUp);
 var PROTO_PC='This is a prototype. The download is not connected yet.', PROTO_PHONE='This is a prototype. On the real site this button sends the link to your PC, because Demilune runs on Windows.';
 var dlBtn=document.getElementById('download');
-dlBtn.addEventListener('click',function(ev){ev.preventDefault(); say(G.mob?PROTO_PHONE:PROTO_PC,true);});
+// on a PC the download starts and the page moves on to the install steps (the real site starts the file download here too)
+function getIt(ev){ if(G.away){ if(ev) ev.preventDefault(); return false; } location.href='install.html?dl=1'; return true; }
+dlBtn.addEventListener('click',function(ev){ if(G.away){ ev.preventDefault(); say(PROTO_PHONE,true); } else { ev.preventDefault(); getIt(); } });
+// a phone, or a tablet that is not running Windows, cannot install it: the button offers to send the link instead
+var NOT_PC=window.matchMedia&&matchMedia('(pointer:coarse)').matches&&!/Windows/.test(navigator.userAgent);
 function phoneWords(){
-  var t=G.mob?'Send the link to my PC':'Download for Windows'; document.getElementById('download').textContent=t; document.getElementById('get').textContent=t;
+  G.away=G.mob||NOT_PC;
+  var t=G.away?'Send the link to my PC':'Download for Windows'; document.getElementById('download').textContent=t; document.getElementById('get').textContent=t;
   if(!touched) say(G.mob?'Tap a photo to try it.':'Drag a photo to the edge to try it, or click one.');
 }
 
@@ -702,7 +762,7 @@ function fill(){ qEl.style.setProperty('--fill',((qEl.value-qEl.min)/(qEl.max-qE
 qEl.addEventListener('input',function(){ conv.q=+qEl.value; qv.textContent=qEl.value; fill(); if(step===2){ clearTimeout(conv.timer); conv.timer=setTimeout(howConvert,90); } });
 fill();
 goBtn.addEventListener('click',function(){goStep(2)});
-document.getElementById('get').addEventListener('click',function(){document.getElementById('getNote').textContent=G.mob?PROTO_PHONE:PROTO_PC});
+document.getElementById('get').addEventListener('click',function(){ if(G.away) document.getElementById('getNote').textContent=PROTO_PHONE; else getIt(); });
 window.addEventListener('scroll',onScroll,{passive:true});
 onScroll();
 

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing Demilune</title>
+<meta name="description" content="What Windows shows when you install Demilune, and what to click.">
+<style>
+/* The install page. Same dark world and type as the main page, but it is read while doing something else in another window:
+   so it is a plain column that scrolls normally, with no pinned scenes. One idea carries over: the notch on the right edge,
+   which wakes at the end when the page tells you to look for it. */
+:root{
+  --bg:#08090B; --ink:#F4F5F6; --ink-2:#989DA5; --notch:#101114; --line:#34363C; --rule:#24262B; --done:#5BAE7C;
+  --font:'Mona Sans','Segoe UI',system-ui,sans-serif;
+  --pad:clamp(20px,4.45vw,64px);
+  color-scheme:dark;
+}
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans.woff2) format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-variation-settings:'wdth' 100;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.brand{position:absolute;left:var(--pad);top:clamp(20px,1.95vw,28px);display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-0.01em;z-index:5}
+.brand svg{width:18px;height:18px}
+
+/* the edge: the same notch as on the main page, asleep until the last step */
+.light{position:fixed;right:0;top:calc(clamp(96px,9.7vw,140px) + 32px - 150px);width:110px;height:300px;background:radial-gradient(96px 150px at 100% 50%,rgba(244,245,246,.46),rgba(244,245,246,.14) 45%,rgba(244,245,246,0));opacity:.5;transform-origin:100% 50%;transition:opacity .6s,transform .6s;pointer-events:none;z-index:1}
+.notch{position:fixed;right:0;top:clamp(96px,9.7vw,140px);width:14px;height:64px;background:var(--notch);border:1px solid var(--line);border-right:0;border-radius:7px 0 0 7px;z-index:90;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+body.awake .light{opacity:1;transform:scale(1.35)}
+body.awake .notch{width:22px}
+
+/* opening */
+.top{padding:clamp(150px,17vw,236px) var(--pad) 0}
+h1{margin:0;font-size:clamp(50px,8.05vw,116px);line-height:1.04;font-weight:600;letter-spacing:-0.035em}
+h1 span.l{display:block;white-space:nowrap}
+.lede{margin:clamp(20px,2.3vw,33px) 0 0;max-width:30em;font-size:clamp(17px,1.53vw,22px);line-height:1.4;letter-spacing:-0.01em}
+.file{display:flex;flex-wrap:wrap;gap:6px 28px;margin:clamp(28px,3.3vw,48px) 0 0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.file b{color:var(--ink);font-weight:600}
+.dl{margin:18px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.dl:empty{display:none}
+.dl i{display:inline-block;width:6px;height:6px;margin:0 9px 1px 0;border-radius:50%;background:var(--done);font-style:normal}
+
+/* the four clicks */
+.steps{margin:clamp(96px,11vw,160px) 0 0;padding:0 var(--pad);list-style:none;counter-reset:s}
+.steps>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);padding:clamp(40px,4.4vw,64px) 0;border-top:1px solid var(--rule);max-width:1312px}
+.num{display:block;margin:0 0 clamp(14px,1.4vw,20px);font-size:14px;color:var(--ink-2)}
+.steps h2{margin:0;font-size:clamp(40px,5vw,72px);line-height:1.04;font-weight:600;letter-spacing:-0.035em}
+.steps p{margin:clamp(14px,1.4vw,20px) 0 0;max-width:26em;font-size:clamp(16px,1.25vw,18px);line-height:1.5;color:var(--ink-2)}
+.steps p b{color:var(--ink);font-weight:600}
+.steps p.if{font-size:14px}
+
+/* a screenshot and the place to click on it. Until the English Windows 11 shots exist, a slot says what will go there. */
+.shot{margin:0;align-self:start}
+.frame{position:relative;aspect-ratio:var(--ar,4/3);max-width:var(--mw,100%);border-radius:12px;overflow:hidden;background:#0E0F12;box-shadow:0 0 0 1px rgba(244,245,246,.10),0 28px 48px -16px rgba(0,0,0,.85),0 4px 10px rgba(0,0,0,.5)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.hot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:8px;box-shadow:0 0 0 2px var(--ink),0 0 0 6px rgba(244,245,246,.14);pointer-events:none}
+.shot.seen .hot{animation:ping 1.6s cubic-bezier(.2,.8,.2,1) .35s 2}
+@keyframes ping{0%{box-shadow:0 0 0 2px var(--ink),0 0 0 6px rgba(244,245,246,.14)}45%{box-shadow:0 0 0 2px var(--ink),0 0 0 18px rgba(244,245,246,0)}100%{box-shadow:0 0 0 2px var(--ink),0 0 0 6px rgba(244,245,246,.14)}}
+.slot{position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,rgba(244,245,246,.025) 0 1px,transparent 1px 12px)}
+.slot .ghost{position:absolute;border:1px dashed #3A3D44;border-radius:6px}
+.frame .say{position:absolute;left:7%;right:7%;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.frame .say b{display:block;margin-bottom:4px;color:var(--ink);font-weight:600}
+figcaption{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+
+/* the end: look right */
+.edge{padding:clamp(120px,14vw,200px) var(--pad) clamp(120px,14vw,200px);text-align:right;border-top:1px solid var(--rule)}
+.edge h2{margin:0;font-size:clamp(50px,8.05vw,116px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;white-space:nowrap}
+.edge p{margin:clamp(20px,2.3vw,33px) 0 0 auto;max-width:24em;font-size:clamp(17px,1.53vw,22px);line-height:1.4;letter-spacing:-0.01em}
+.edge kbd{font:inherit;font-weight:600;white-space:nowrap}
+.edge .note{margin-top:14px;font-size:14px;color:var(--ink-2)}
+
+/* the things people look up afterwards */
+.after{padding:0 var(--pad) clamp(44px,5vw,72px)}
+.after dl{margin:0;max-width:1100px}
+.after dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,3vw,40px);padding:24px 0;border-top:1px solid var(--rule)}
+.after dt{font-size:clamp(17px,1.4vw,20px);line-height:1.35;font-weight:600;letter-spacing:-0.01em}
+.after dd{margin:0;font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:var(--ink-2)}
+.after dd p{margin:0 0 10px}
+.after code{font:500 .92em/1.4 ui-monospace,'Cascadia Mono',Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.pending{color:var(--ink-2);border-bottom:1px dashed var(--line)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;margin-top:clamp(64px,10vw,150px);padding-top:24px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
+.foot a{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;font-weight:600;letter-spacing:-0.01em;text-decoration:none}
+.foot svg{width:18px;height:18px}
+
+@media (max-width:899px){
+  .steps>li{grid-template-columns:1fr}
+  .after dl>div{grid-template-columns:1fr;gap:6px}
+  .foot{display:block}.foot a{margin-bottom:8px}
+}
+@media (prefers-reduced-motion: reduce){.light,.notch{transition:none}.shot.seen .hot{animation:none}}
+</style>
+<style>.preview-tag{position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:200;font:500 12px/1 var(--font);letter-spacing:.02em;color:var(--ink-2);background:rgba(16,17,20,.86);border:1px solid var(--line);border-radius:999px;padding:8px 12px;pointer-events:none}.preview-tag b{color:var(--ink);font-weight:600}@media (max-width:719px){.preview-tag{left:auto;right:52px;transform:none}}</style>
+</head>
+<body>
+<p class="preview-tag" role="note"><b>Preview</b> · not released yet</p>
+<a class="brand" href="index.html" aria-label="Demilune, back to the main page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="7" height="8" rx="1.5" fill="currentColor"/><rect x="10.5" y="2" width="3" height="20" rx="1.5" fill="currentColor"/><circle cx="19.5" cy="12" r="4" fill="currentColor"/></svg>
+  <span>Demilune</span>
+</a>
+<div class="light" aria-hidden="true"></div>
+<div class="notch" aria-hidden="true"></div>
+
+<main>
+<section class="top" aria-labelledby="h">
+  <h1 id="h" aria-label="Windows will ask first."><span class="l" aria-hidden="true"><span style="font-variation-settings:'wdth' 125.0,'wght' 640">W</span><span style="font-variation-settings:'wdth' 124.7,'wght' 639">i</span><span style="font-variation-settings:'wdth' 123.7,'wght' 634">n</span><span style="font-variation-settings:'wdth' 122.0,'wght' 627">d</span><span style="font-variation-settings:'wdth' 119.7,'wght' 618">o</span><span style="font-variation-settings:'wdth' 116.7,'wght' 605">w</span><span style="font-variation-settings:'wdth' 113.1,'wght' 589">s</span><span style="font-variation-settings:'wdth' 108.8,'wght' 571"> </span><span style="font-variation-settings:'wdth' 103.8,'wght' 550">w</span><span style="font-variation-settings:'wdth' 98.2,'wght' 526">i</span><span style="font-variation-settings:'wdth' 91.9,'wght' 500">l</span><span style="font-variation-settings:'wdth' 85.0,'wght' 470">l</span></span><span class="l" aria-hidden="true"><span style="font-variation-settings:'wdth' 125.0,'wght' 640">a</span><span style="font-variation-settings:'wdth' 124.5,'wght' 638">s</span><span style="font-variation-settings:'wdth' 123.0,'wght' 632">k</span><span style="font-variation-settings:'wdth' 120.6,'wght' 621"> </span><span style="font-variation-settings:'wdth' 117.1,'wght' 606">f</span><span style="font-variation-settings:'wdth' 112.7,'wght' 588">i</span><span style="font-variation-settings:'wdth' 107.2,'wght' 564">r</span><span style="font-variation-settings:'wdth' 100.8,'wght' 537">s</span><span style="font-variation-settings:'wdth' 93.4,'wght' 506">t</span><span style="font-variation-settings:'wdth' 85.0,'wght' 470">.</span></span></h1>
+  <p class="lede">Demilune is new, so Windows does not know it yet. Before it installs, your browser and then Windows ask whether you trust the file. Here is what you will see, and where to click.</p>
+  <p class="dl" id="dl" role="status"></p>
+  <ul class="file">
+    <li>File <b>Demilune Setup.exe</b></li>
+    <li>For <b>Windows&nbsp;10 and&nbsp;11</b></li>
+    <li>Installs for your account only, <b>no administrator rights</b></li>
+  </ul>
+</section>
+
+<ol class="steps">
+  <li>
+    <div>
+      <span class="num">1 of 4 · in your browser</span>
+      <h2>Keep it.</h2>
+      <p>When the download finishes, your browser may say that <b>Demilune Setup.exe</b> is not commonly downloaded. Choose to keep the file.</p>
+      <p class="if">Few people have downloaded it yet, and that is all the message means. If your browser says nothing, go to the next step.</p>
+    </div>
+    <figure class="shot">
+      <div class="frame" style="--ar:16/9">
+        <div class="slot" aria-hidden="true"><i class="ghost" style="left:52%;top:8%;width:44%;height:40%"></i></div>
+        <span class="hot" style="--x:79%;--y:34%;--w:15%;--h:10%"></span>
+        <p class="say"><b>Screenshot to come</b>Microsoft Edge on English Windows 11, the download menu with Keep.</p>
+      </div>
+      <figcaption>Microsoft Edge. Chrome and Firefox word it differently.</figcaption>
+    </figure>
+  </li>
+  <li>
+    <div>
+      <span class="num">2 of 4 · Windows SmartScreen</span>
+      <h2>More info.</h2>
+      <p>Open <b>Demilune Setup.exe</b>. A blue window titled <b>Windows protected your PC</b> may appear. Select <b>More info</b>, under the message.</p>
+    </div>
+    <figure class="shot">
+      <div class="frame" style="--ar:530/497;--mw:560px">
+        <div class="slot" aria-hidden="true"><i class="ghost" style="left:4%;top:6%;width:72%;height:8%"></i><i class="ghost" style="left:4%;top:18%;width:88%;height:9%"></i><i class="ghost" style="left:77%;top:87%;width:19%;height:8%"></i></div>
+        <span class="hot" style="--x:2.6%;--y:27%;--w:16%;--h:6%"></span>
+        <p class="say"><b>Screenshot to come</b>English Windows 11, the first SmartScreen window.</p>
+      </div>
+      <figcaption>Windows 10 shows the same window.</figcaption>
+    </figure>
+  </li>
+  <li>
+    <div>
+      <span class="num">3 of 4 · Windows SmartScreen</span>
+      <h2>Run anyway.</h2>
+      <p>Check the two lines that appear. App should read <b>Demilune Setup.exe</b> and Publisher <b>Unknown publisher</b>. Then select <b>Run anyway</b>.</p>
+      <p class="if">If the app has another name, select Don’t run and delete the file.</p>
+    </div>
+    <figure class="shot">
+      <div class="frame" style="--ar:530/497;--mw:560px">
+        <div class="slot" aria-hidden="true"><i class="ghost" style="left:4%;top:6%;width:72%;height:8%"></i><i class="ghost" style="left:4%;top:18%;width:88%;height:9%"></i><i class="ghost" style="left:4%;top:31%;width:50%;height:10%"></i><i class="ghost" style="left:77%;top:87%;width:19%;height:8%"></i></div>
+        <span class="hot" style="--x:52%;--y:86%;--w:23%;--h:10%"></span>
+        <p class="say"><b>Screenshot to come</b>English Windows 11, the same window after More info.</p>
+      </div>
+      <figcaption>Run anyway appears only after More info.</figcaption>
+    </figure>
+  </li>
+  <li>
+    <div>
+      <span class="num">4 of 4 · Demilune Setup</span>
+      <h2>Install.</h2>
+      <p>Setup puts Demilune in your own programs folder, with one Start menu shortcut and one entry in Settings, Apps. It does not ask for administrator rights.</p>
+    </div>
+    <figure class="shot">
+      <div class="frame" style="--ar:456/293;--mw:560px">
+        <div class="slot" aria-hidden="true"><i class="ghost" style="left:6%;top:20%;width:8%;height:12%"></i><i class="ghost" style="left:6%;top:38%;width:56%;height:8%"></i><i class="ghost" style="left:6%;top:50%;width:84%;height:14%"></i></div>
+        <span class="hot" style="--x:67.5%;--y:77%;--w:26.5%;--h:13%"></span>
+        <p class="say"><b>Screenshot to come</b>Demilune Setup on English Windows 11.</p>
+      </div>
+      <figcaption>The setup window, as it opens.</figcaption>
+    </figure>
+  </li>
+</ol>
+
+<section class="edge" id="edge" aria-labelledby="edge-h">
+  <h2 id="edge-h" aria-label="Then look right."><span aria-hidden="true"><span style="font-variation-settings:'wdth' 125.0,'wght' 640">T</span><span style="font-variation-settings:'wdth' 124.8,'wght' 639">h</span><span style="font-variation-settings:'wdth' 124.1,'wght' 636">e</span><span style="font-variation-settings:'wdth' 123.0,'wght' 631">n</span><span style="font-variation-settings:'wdth' 121.4,'wght' 624"> </span><span style="font-variation-settings:'wdth' 119.4,'wght' 616">l</span><span style="font-variation-settings:'wdth' 117.0,'wght' 605">o</span><span style="font-variation-settings:'wdth' 114.1,'wght' 592">o</span><span style="font-variation-settings:'wdth' 110.8,'wght' 577">k</span><span style="font-variation-settings:'wdth' 107.0,'wght' 561"> </span><span style="font-variation-settings:'wdth' 102.8,'wght' 542">r</span><span style="font-variation-settings:'wdth' 98.1,'wght' 522">i</span><span style="font-variation-settings:'wdth' 93.0,'wght' 499">g</span><span style="font-variation-settings:'wdth' 87.4,'wght' 475">h</span><span style="font-variation-settings:'wdth' 81.4,'wght' 448">t</span><span style="font-variation-settings:'wdth' 75.0,'wght' 420">.</span></span></h2>
+  <p>The notch on the right edge of your screen is Demilune. Drop files on it, or press <kbd>Win + Alt + E</kbd>.</p>
+  <p class="note">It is in the Start menu too.</p>
+</section>
+
+<section class="after" aria-labelledby="after-h">
+  <h2 class="sr" id="after-h">More about installing</h2>
+  <dl>
+    <div><dt>Why Windows asks</dt><dd><p>The installer is not signed yet. A signature tells Windows who made a file, and SmartScreen also counts how many people have run it. Without either, Windows cannot name the maker, so it asks you.</p><p>The warning is not the result of a virus scan, in either direction. Whether to go ahead is your decision.</p></dd></div>
+    <div><dt>Check the file first</dt><dd><p>In PowerShell, run <code>Get-FileHash "Demilune Setup.exe"</code> in your Downloads folder. The result should be <span class="pending">published here with the release</span>.</p></dd></div>
+    <div><dt>Removing it</dt><dd><p>Open Settings, Apps, Installed apps, find Demilune and choose Uninstall. It removes the app and its settings. Files you converted stay where you saved them.</p></dd></div>
+  </dl>
+  <footer class="foot"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="8" width="7" height="8" rx="1.5" fill="currentColor"/><rect x="10.5" y="2" width="3" height="20" rx="1.5" fill="currentColor"/><circle cx="19.5" cy="12" r="4" fill="currentColor"/></svg>Demilune</a><span>Made by Paul, an independent developer in France.</span></footer>
+</section>
+</main>
+
+<script>
+// Everything above works without this script. It adds three things: the line that confirms a download started,
+// the once-only pulse around the place to click, and the notch waking when the last step says to look for it.
+(function(){
+  // On the real site the first line reads: Your download has started.
+  var DL_TEXT='This is a preview. The download is not connected yet, so nothing was downloaded.';
+  var dl=document.getElementById('dl');
+  if(/[?&]dl=1/.test(location.search)) dl.innerHTML='<i aria-hidden="true"></i>'+DL_TEXT;
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } })},{rootMargin:'0px 0px -25% 0px'});
+  [].forEach.call(document.querySelectorAll('.shot'),function(s){io.observe(s)});
+  var edge=document.getElementById('edge');
+  new IntersectionObserver(function(es){ document.body.classList.toggle('awake',es[0].isIntersecting); },{rootMargin:'-30% 0px -30% 0px'}).observe(edge);
+})();
+</script>
+</body>
+</html>
